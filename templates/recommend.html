@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Recommender System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" 
+        rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+        crossorigin="anonymous">
+  <style>
+    body {
+      background-color: #000;
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .navbar {
+      background-color: #00a65a !important;
+    }
+    .card {
+      background-color: #1c1c1c;
+      border: none;
+      border-radius: 12px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 15px rgba(0, 166, 90, 0.3);
+    }
+    .card-img-top {
+      width: 100%;
+      height: 350px;
+      object-fit: contain;
+      background-color: #000;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+      padding: 10px;
+    }
+    .card-body {
+      text-align: center;
+      padding-bottom: 15px;
+    }
+    .card-body h2 {
+      font-size: 1.1rem;
+      color: #00ff99;
+      margin-top: 10px;
+    }
+    .card-body h4 {
+      font-size: 0.95rem;
+      color: #ccc;
+      margin: 5px 0;
+    }
+    h1 {
+      text-align: center;
+      margin-top: 40px;
+      color: white;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand text-white fw-bold" href="#">My Recommender</a>
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link text-white" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="/recommend">Recommend</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container">
+    <h1>Recommend Books</h1>
+
+    <div class="row">
+      <form action="/recommend_books" method="post" class="mb-5">
+        <input name="user_input" type="text" class="form-control form-control-lg" placeholder="Enter a book name..."><br>
+        <input type="submit" class="btn btn-lg btn-warning" value="Submit">
+      </form>
+    </div>
+
+    {% if data %}
+      <div class="row">
+        {% for i in data %}
+          <div class="col-md-3 col-sm-6" style="margin-top: 40px;">
+            <div class="card">
+              <img class="card-img-top" src="{{ i[2] }}" alt="Book Image">
+              <div class="card-body">
+                <h2>{{ i[0] }}</h2>
+                <h4>{{ i[1] }}</h4>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+  </div> <!-- ✅ Closing container -->
+
+</body>
+</html>

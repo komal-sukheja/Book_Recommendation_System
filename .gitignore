@@ -1,0 +1,35 @@
+# Virtual environment
+venv/
+env/
+bookenv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# VS Code settings
+.vscode/
+
+# Environment files
+*.env
+
+# Data files
+*.csv
+*.xlsx
+
+# Build/Distribution folders
+build/
+dist/
+*.egg-info/
+
+# Logs
+*.log
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# System files
+.DS_Store
+Thumbs.db
